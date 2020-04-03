@@ -22,9 +22,9 @@ int main(int argc，char **argv)
 }
 ```
 要编译这个程序，我们只要在命令行下执行：
-
+```shell script
 gcc -o hello hello.c
-
+```
 gcc 编译器就会为我们生成一个hello的可执行文件。执行./hello就可以看到程序的输出结果了。命令行中 gcc表示我们是用gcc来编译我们的源程序，-o 选项表示我们要求编译器给我们输出的可执行文件名为hello 而hello.c是我们的源程序文件。
 
 gcc编译器有许多选项，一般来说我们只要知道其中的几个就够了。 -o选项我们已经知道了，表示我们要求输出的可执行文件名。 -c选项表示我们只要求编译器输出目标代码，而不必要输出可执行文件。 -g选项表示我们要求编译器在编译的时候提供我们以后对程序进行调试的信息。
@@ -34,77 +34,54 @@ gcc编译器有许多选项，一般来说我们只要知道其中的几个就�
 2.Makefile的编写
 
 假设我们有下面这样的一个程序，源代码如下：
-
+```c
 /* main.c */
-
 #include "mytool1.h"
-
 #include "mytool2.h"
 
 int main(int argc，char **argv)
-
 {
-
-mytool1_print("hello")；
-
-mytool2_print("hello")；
-
+    mytool1_print("hello")；
+    mytool2_print("hello")；
 }
-
+```
+```c
 /* mytool1.h */
-
 #ifndef _MYTOOL_1_H
-
 #define _MYTOOL_1_H
-
 void mytool1_print(char *print_str)；
-
 #endif
-
+```
+```c
 /* mytool1.c */
-
 #include "mytool1.h"
-
 void mytool1_print(char *print_str)
-
 {
-
-printf("This is mytool1 print %s\n"，print_str)；
-
+    printf("This is mytool1 print %s\n"，print_str)；
 }
-
+```
+```c
 /* mytool2.h */
-
 #ifndef _MYTOOL_2_H
-
 #define _MYTOOL_2_H
-
 void mytool2_print(char *print_str)；
-
 #endif
-
+```
+```c
 /* mytool2.c */
-
 #include "mytool2.h"
-
 void mytool2_print(char *print_str)
-
 {
-
-printf("This is mytool2 print %s\n"，print_str)；
-
+    printf("This is mytool2 print %s\n"，print_str)；
 }
-
+```
 当然由于这个程序是很短的我们可以这样来编译
-
+```shell script
 gcc -c main.c
-
 gcc -c mytool1.c
-
 gcc -c mytool2.c
-
 gcc -o main main.o mytool1.o mytool2.o
-
+```
 这样的话我们也可以产生main程序，而且也不时很麻烦。但是如果我们考虑一下如果有一天我们修改了其中的一个文件(比如说mytool1.c)那么我们 难道还要重新输入上面的命令?也许你会说，这个很容易解决啊，我写一个SHELL脚本，让她帮我去完成不就可以了。是的对于这个程序来说，是可以起到作用 的。但是当我们把事情想的更复杂一点，如果我们的程序有几百个源程序的时候，难道也要编译器重新一个一个的去编译?
 
 为此，聪明的程序员们想出了一个很好的工具来做这件事情，这就是make。我们只要执行以下make，就可以把上面的问题解决掉。在我们执行make之 前，我们要先编写一个非常重要的文件。--Makefile。对于上面的那个程序来说，可能的一个Makefile的文件是：
