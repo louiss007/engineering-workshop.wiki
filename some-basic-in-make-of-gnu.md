@@ -10,22 +10,17 @@ Makefile的编写
 
 头文件和系统求助
 
-
-
 1.源程序的编译
 
 在Linux下面，如果要编译一个C语言源程序，我们要使用GNU的gcc编译器。 下面我们以一个实例来说明如何使用gcc编译器。
 
 假设我们有下面一个非常简单的源程序(hello.c)：
-
+```c
 int main(int argc，char **argv)
-
 {
-
-printf("Hello Linux\n")；
-
+    printf("Hello Linux\n")；
 }
-
+```
 要编译这个程序，我们只要在命令行下执行：
 
 gcc -o hello hello.c
