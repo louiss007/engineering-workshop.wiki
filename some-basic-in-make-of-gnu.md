@@ -88,21 +88,14 @@ gcc -o main main.o mytool1.o mytool2.o
 
 # 这是上面那个程序的Makefile文件
 
-main：main.o mytool1.o mytool2.o
-
-gcc -o main main.o mytool1.o mytool2.o
-
+`main：main.o mytool1.o mytool2.o
+[Tab]gcc -o main main.o mytool1.o mytool2.o
 main.o：main.c mytool1.h mytool2.h
-
-gcc -c main.c
-
+[Tab]gcc -c main.c
 mytool1.o：mytool1.c mytool1.h
-
-gcc -c mytool1.c
-
+[Tab]gcc -c mytool1.c
 mytool2.o：mytool2.c mytool2.h
-
-gcc -c mytool2.c
+[Tab]gcc -c mytool2.c`
 
 有了这个Makefile文件，不过我们什么时候修改了源程序当中的什么文件，我们只要执行make命令，我们的编译器都只会去编译和我们修改的文件有关的文件，其它的文件她连理都不想去理的。
 
