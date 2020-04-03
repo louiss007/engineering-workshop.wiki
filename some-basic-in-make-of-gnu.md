@@ -107,7 +107,7 @@ TAB rule
 ```shell script
 main：main.o mytool1.o mytool2.o
 ```
-表示我们的目标(target)main的依赖对象(components)是main.o mytool1.o mytool2.o 当倚赖的对象在目标修改后修改的话，就要去执行规则一行所指定的命令。就象我们的上面那个Makefile第三行所说的一样要执行 gcc -o main main.o mytool1.o mytool2.o 注意规则一行中的TAB表示那里是一个TAB键
+表示我们的目标(target)`main`的依赖对象(components)是`main.o mytool1.o mytool2.o`。当倚赖的对象在目标修改后修改的话，就要去执行规则一行所指定的命令。就象我们的上面那个Makefile第三行所说的一样要执行`gcc -o main main.o mytool1.o mytool2.o`，注意规则一行中的TAB表示那里是一个TAB键
 
 Makefile有三个非常有用的变量。分别是$@，$^，$<代表的意义分别是：
 
